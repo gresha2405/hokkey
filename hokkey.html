@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Хоккейные клубы России</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #0a2f44 0%, #0a1a2e 100%);
+            color: #f0f0f0;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Шапка */
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px 20px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 30px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #fff, #ffd700);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* Сетка карточек */
+        .clubs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .club-card {
+            background: linear-gradient(145deg, #1e2f3f, #162534);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 1px solid rgba(255,215,0,0.2);
+        }
+
+        .club-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 30px rgba(0,0,0,0.4);
+            border-color: #ffd700;
+        }
+
+        .club-header {
+            padding: 25px 20px 15px;
+            text-align: center;
+            border-bottom: 2px solid #ffd700;
+        }
+
+        .club-logo {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 15px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .club-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .club-logo .no-img {
+            width: 100%;
+            height: 100%;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+            color: #1a3a4a;
+        }
+
+        .club-name {
+            font-size: 1.6rem;
+            font-weight: 800;
+        }
+
+        .club-city {
+            font-size: 0.9rem;
+            color: #ffd700;
+            margin-top: 5px;
+        }
+
+        .club-preview {
+            padding: 20px;
+        }
+
+        .quick-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 0.85rem;
+        }
+
+        .quick-info span {
+            background: rgba(255,215,0,0.2);
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+
+        .preview-text {
+            font-size: 0.9rem;
+            color: #ccc;
+            line-height: 1.4;
+        }
+
+        .read-more {
+            margin-top: 15px;
+            text-align: center;
+            color: #ffd700;
+            font-weight: bold;
+        }
+
+        /* Страница клуба */
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 10px 20px;
+            background: rgba(255,215,0,0.2);
+            border: 1px solid #ffd700;
+            border-radius: 30px;
+            color: #ffd700;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .back-link:hover {
+            background: #ffd700;
+            color: #1a3a4a;
+        }
+
+        .club-hero {
+            background: linear-gradient(145deg, #1e2f3f, #162534);
+            border-radius: 40px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255,215,0,0.3);
+        }
+
+        .hero-header {
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .club-big-logo {
+            width: 120px;
+            height: 120px;
+            background: white;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 4px solid #ffd700;
+        }
+
+        .club-big-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .club-big-logo .no-img-big {
+            width: 100%;
+            height: 100%;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+
+        .club-full-name {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .club-city-big {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .info-grid {
+            padding: 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .info-card {
+            background: rgba(0,0,0,0.3);
+            border-radius: 20px;
+            padding: 20px;
+        }
+
+        .info-card h3 {
+            color: #ffd700;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            border-bottom: 2px solid #ffd700;
+            display: inline-block;
+        }
+
+        .info-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .info-card li {
+            padding: 5px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .info-card li::before {
+            content: "🏒";
+            position: absolute;
+            left: 0;
+        }
+
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .stat-label {
+            font-weight: bold;
+            color: #ffd700;
+        }
+
+        .history-section {
+            background: rgba(0,0,0,0.3);
+            border-radius: 30px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+
+        .history-section h2 {
+            color: #ffd700;
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+        }
+
+        .trophy-count {
+            text-align: center;
+            background: linear-gradient(135deg, #ffd700, #ffaa00);
+            color: #1a2e3e;
+            border-radius: 60px;
+            padding: 15px;
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            background: rgba(0,0,0,0.4);
+            border-radius: 30px;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @media (max-width: 700px) {
+            h1 { font-size: 1.8rem; }
+            .club-full-name { font-size: 1.4rem; }
+            .clubs-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Главная страница -->
+    <div id="main-page" class="page active">
+        <div class="container">
+            <header>
+                <h1>🏒 Хоккейные клубы России 🏒</h1>
+                <p style="margin-top: 15px;">Нажмите на любую команду, чтобы узнать подробности</p>
+            </header>
+
+            <div class="clubs-grid" id="clubs-grid"></div>
+
+            <footer>
+                <p>🏒 Хоккей — наша гордость! 🏒</p>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Страница клуба (будет заполняться динамически) -->
+    <div id="club-page" class="page">
+        <div class="container">
+            <div id="club-content"></div>
+        </div>
+    </div>
+
+    <script>
+        // Данные всех клубов
+        const clubsData = {
+            1: {
+                id: 1,
+                name: 'ЦСКА',
+                full_name: 'Центральный спортивный клуб армии',
+                city: 'Москва',
+                founded: 1946,
+                arena: 'ЦСКА Арена (Ледовый дворец)',
+                capacity: 12000,
+                colors: 'Красный, синий, белый',
+                head_coach: 'Илья Воробьёв',
+                achievements: [
+                    'Чемпион СССР: 32 раза',
+                    'Чемпион России: 7 раз',
+                    'Обладатель Кубка Гагарина: 2019, 2022, 2023',
+                    'Обладатель Кубка Европы: 20 раз'
+                ],
+                legends: 'Владислав Третьяк, Вячеслав Фетисов, Игорь Ларионов, Сергей Фёдоров, Павел Буре, Александр Овечкин',
+                current_stars: 'Михаил Григоренко, Никита Нестеров, Сергей Плотников',
+                history: 'ЦСКА — самый титулованный хоккейный клуб в истории мирового хоккея. Основан в 1946 году, долгие годы был базовым клубом сборной СССР. Армейская школа воспитала плеяду великих хоккеистов, которые доминировали на международной арене. В современной КХЛ ЦСКА остаётся одним из главных претендентов на чемпионство.',
+                trophy_count: 55,
+                logo_color: '#003399',
+                short_desc: 'Легендарный армейский клуб, воспитавший множество звёзд мирового хоккея.'
+            },
+            2: {
+                id: 2,
+                name: 'СКА',
+                full_name: 'Хоккейный клуб СКА',
+                city: 'Санкт-Петербург',
+                founded: 1946,
+                arena: 'СКА Арена',
+                capacity: 21500,
+                colors: 'Синий, белый, красный',
+                head_coach: 'Роман Ротенберг',
+                achievements: [
+                    'Обладатель Кубка Гагарина: 2015, 2017',
+                    'Чемпион России: 2017',
+                    'Обладатель Кубка Континента: 2018, 2023'
+                ],
+                legends: 'Николай Дроздецкий, Алексей Касатонов, Илья Ковальчук, Павел Дацюк',
+                current_stars: 'Никита Гусев, Александр Никишин, Михаил Воробьёв',
+                history: 'СКА — один из лидеров современной КХЛ с мощнейшей финансовой поддержкой и лучшими условиями для игроков. Клуб привлекает звёзд мирового уровня и делает ставку на атакующий, зрелищный хоккей. СКА Арена — самая вместительная хоккейная арена в мире.',
+                trophy_count: 4,
+                logo_color: '#1d4289',
+                short_desc: 'Один из лидеров КХЛ с мощным составом и современной инфраструктурой.'
+            },
+            3: {
+                id: 3,
+                name: 'Ак Барс',
+                full_name: 'Хоккейный клуб Ак Барс',
+                city: 'Казань',
+                founded: 1956,
+                arena: 'Татнефть Арена',
+                capacity: 9300,
+                colors: 'Зелёный, красный, белый',
+                head_coach: 'Зинэтула Билялетдинов',
+                achievements: [
+                    'Обладатель Кубка Гагарина: 2009, 2010, 2018',
+                    'Чемпион России: 2006, 2010',
+                    'Обладатель Кубка Европейских чемпионов: 2007'
+                ],
+                legends: 'Алексей Морозов, Сергей Зиновьев, Данис Зарипов, Дмитрий Обухов',
+                current_stars: 'Вадим Шипачёв, Дмитрий Яшкин, Артём Галимов',
+                history: 'Ак Барс — один из самых успешных клубов КХЛ с момента основания лиги. Команда всегда славилась балансом атаки и обороны, а также великолепной вратарской школой. Татарстанские болельщики считаются одними из самых преданных в лиге.',
+                trophy_count: 8,
+                logo_color: '#83161b',
+                short_desc: 'Трёхкратный обладатель Кубка Гагарина, символ татарстанского хоккея.'
+            },
+            4: {
+                id: 4,
+                name: 'Локомотив',
+                full_name: 'Хоккейный клуб Локомотив',
+                city: 'Ярославль',
+                founded: 1949,
+                arena: 'Арена 2000',
+                capacity: 9070,
+                colors: 'Красный, белый, чёрный',
+                head_coach: 'Игорь Никитин',
+                achievements: [
+                    'Чемпион России: 1997, 2002, 2003',
+                    'Обладатель Кубка Континента: 2009',
+                    'Серебряный призёр КХЛ: 2023'
+                ],
+                legends: 'Андрей Коваленко, Владимир Тарасенко, Артём Анисимов, Иван Непряев',
+                current_stars: 'Максим Шалунов, Андрей Сергеев, Александр Полунин',
+                history: 'Локомотив пережил страшную трагедию в 2011 году, когда в авиакатастрофе погибла практически вся команда. Но клуб возродился из пепла и вновь стал одним из лучших в лиге. Локомотив славится сильнейшей школой вратарей и надёжной обороной.',
+                trophy_count: 7,
+                logo_color: '#006633',
+                short_desc: 'Клуб с великими традициями и сильнейшей школой вратарей.'
+            },
+            5: {
+                id: 5,
+                name: 'Салават Юлаев',
+                full_name: 'Хоккейный клуб Салават Юлаев',
+                city: 'Уфа',
+                founded: 1961,
+                arena: 'Уфа-Арена',
+                capacity: 8050,
+                colors: 'Зелёный, белый',
+                head_coach: 'Виктор Козлов',
+                achievements: [
+                    'Обладатель Кубка Гагарина: 2011',
+                    'Чемпион России: 2008',
+                    'Обладатель Кубка Континента: 2010'
+                ],
+                legends: 'Александр Радулов, Игорь Григоренко, Теему Хартикайнен, Кирилл Кольцов',
+                current_stars: 'Джош Хуухта, Сергей Шмелёв, Михаил Науменков',
+                history: 'Клуб назван в честь национального героя Башкортостана — Салавата Юлаева. Уфимская команда всегда славилась атакующим, искромётным хоккеем и невероятной поддержкой трибун.',
+                trophy_count: 4,
+                logo_color: '#008542',
+                short_desc: 'Яркая атакующая команда с преданными болельщиками.'
+            },
+            6: {
+                id: 6,
+                name: 'Металлург Мг',
+                full_name: 'Хоккейный клуб Металлург (Магнитогорск)',
+                city: 'Магнитогорск',
+                founded: 1950,
+                arena: 'Арена Металлург',
+                capacity: 7700,
+                colors: 'Красный, белый, чёрный',
+                head_coach: 'Андрей Разин',
+                achievements: [
+                    'Обладатель Кубка Гагарина: 2014, 2016, 2024',
+                    'Чемпион России: 1999, 2001, 2007',
+                    'Обладатель Кубка Европы: 2008'
+                ],
+                legends: 'Сергей Мозякин, Данис Зарипов, Евгений Малкин, Николай Кулёмин',
+                current_stars: 'Лукаш Седлак, Робин Пресс, Денис Зернов',
+                history: 'Металлург — один из самых стабильных клубов КХЛ. Магнитогорск называют "кузницей чемпионов". Здесь воспитано множество звёзд мирового хоккея.',
+                trophy_count: 12,
+                logo_color: '#cc0000',
+                short_desc: 'Трёхкратный обладатель Кубка Гагарина, кузница чемпионов.'
+            },
+            7: {
+                id: 7,
+                name: 'Динамо М',
+                full_name: 'Хоккейный клуб Динамо (Москва)',
+                city: 'Москва',
+                founded: 1946,
+                arena: 'ВТБ Арена',
+                capacity: 12000,
+                colors: 'Белый, синий',
+                head_coach: 'Алексей Кудашов',
+                achievements: [
+                    'Обладатель Кубка Гагарина: 2012, 2013',
+                    'Чемпион СССР: 1947, 1954, 1990',
+                    'Чемпион России: 2005'
+                ],
+                legends: 'Анатолий Тарасов, Валерий Харламов, Владислав Третьяк, Алексей Касатонов',
+                current_stars: 'Кирилл Готовец, Дмитрий Рашевский, Егор Мартынов',
+                history: 'Динамо — старейший хоккейный клуб России с богатейшими традициями. Динамовское братство всегда славилось своими воспитанниками.',
+                trophy_count: 15,
+                logo_color: '#004c97',
+                short_desc: 'Легендарное динамовское братство с богатой историей.'
+            },
+            8: {
+                id: 8,
+                name: 'Торпедо',
+                full_name: 'Хоккейный клуб Торпедо',
+                city: 'Нижний Новгород',
+                founded: 1946,
+                arena: 'КРК "Нагорный"',
+                capacity: 5600,
+                colors: 'Белый, чёрный, синий',
+                head_coach: 'Игорь Ларионов',
+                achievements: [
+                    'Финалист Кубка Гагарина: 2024',
+                    'Бронзовый призёр: 2003, 2024'
+                ],
+                legends: 'Александр Фролов, Дмитрий Сёмин, Владимир Горбунов',
+                current_stars: 'Василий Атанасов, Богдан Конюшков, Никита Артамонов',
+                history: 'Торпедо под руководством легендарного Игоря Ларионова совершило настоящую революцию в российском хоккее. Команда играет в сверхатакующий, интеллектуальный хоккей.',
+                trophy_count: 0,
+                logo_color: '#002b5e',
+                short_desc: 'Команда-сенсация с атакующим хоккеем от Игоря Ларионова.'
+            },
+            9: {
+                id: 9,
+                name: 'Авангард',
+                full_name: 'Хоккейный клуб Авангард',
+                city: 'Омск',
+                founded: 1950,
+                arena: 'G-Drive Арена',
+                capacity: 12000,
+                colors: 'Красный, белый, чёрный',
+                head_coach: 'Михаил Кравец',
+                achievements: [
+                    'Обладатель Кубка Гагарина: 2021',
+                    'Финалист Кубка Гагарина: 2012, 2019, 2023',
+                    'Чемпион России: 2004'
+                ],
+                legends: 'Сергей Фёдоров, Павел Дацюк, Алексей Яшин, Илья Ковальчук',
+                current_stars: 'Владимир Ткачёв, Дамир Шарипзянов, Рид Буше',
+                history: 'Авангард — один из самых популярных клубов России. Омские болельщики славятся своей преданностью. В 2021 году клуб завоевал долгожданный Кубок Гагарина.',
+                trophy_count: 2,
+                logo_color: '#cc0000',
+                short_desc: 'Обладатель Кубка Гагарина 2021, один из самых посещаемых клубов.'
+            },
+            10: {
+                id: 10,
+                name: 'Трактор',
+                full_name: 'Хоккейный клуб Трактор',
+                city: 'Челябинск',
+                founded: 1947,
+                arena: 'Ледовая арена "Трактор"',
+                capacity: 7500,
+                colors: 'Чёрный, белый, красный',
+                head_coach: 'Бенуа Гру',
+                achievements: [
+                    'Финалист Кубка Гагарина: 2013, 2022',
+                    'Чемпион России: 2006',
+                    'Обладатель Кубка Континента: 2012'
+                ],
+                legends: 'Сергей Макаров, Сергей Гончар, Евгений Дадонов',
+                current_stars: 'Алексей Бывальцев, Антон Бурдасов, Владимир Жарков',
+                history: 'Трактор — легендарный уральский клуб с мощнейшей хоккейной школой. Челябинск воспитал множество звёзд мирового хоккея.',
+                trophy_count: 1,
+                logo_color: '#1a1a1a',
+                short_desc: 'Клуб с мощной школой и преданными болельщиками на Урале.'
+            }
+        };
+
+        // Функция показа страницы клуба
+        function showClub(clubId) {
+            const club = clubsData[clubId];
+            if (!club) return;
+
+            const container = document.getElementById('club-content');
+            
+            let logoHtml = `<div class="no-img-big" style="color:${club.logo_color}">${club.name.substring(0, 2)}</div>`;
+            
+            container.innerHTML = `
+                <div class="back-link" onclick="showMainPage()">← Все клубы</div>
+                
+                <div class="club-hero">
+                    <div class="hero-header" style="background: ${club.logo_color}">
+                        <div class="club-big-logo">
+                            ${logoHtml}
+                        </div>
+                        <div class="club-full-name">${escapeHtml(club.full_name)}</div>
+                        <div class="club-city-big">📍 ${escapeHtml(club.city)}</div>
+                    </div>
+
+                    <div class="info-grid">
+                        <div class="info-card">
+                            <h3>Основная информация</h3>
+                            <div class="stat-item">
+                                <span class="stat-label">Основан:</span>
+                                <span>${club.founded} год</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Арена:</span>
+                                <span>${escapeHtml(club.arena)}</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Вместимость:</span>
+                                <span>${club.capacity.toLocaleString()} зрителей</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Цвета:</span>
+                                <span>${escapeHtml(club.colors)}</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Главный тренер:</span>
+                                <span>${escapeHtml(club.head_coach)}</span>
+                            </div>
+                        </div>
+
+                        <div class="info-card">
+                            <h3>Достижения</h3>
+                            <ul>
+                                ${club.achievements.map(a => `<li>${escapeHtml(a)}</li>`).join('')}
+                            </ul>
+                            <div class="trophy-count" style="margin-top: 15px;">
+                                🏆 Всего трофеев: ${club.trophy_count} 🏆
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="history-section">
+                    <h2>📖 История клуба</h2>
+                    <p>${escapeHtml(club.history)}</p>
+                </div>
+
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h3>⭐ Легенды клуба</h3>
+                        <p>${escapeHtml(club.legends)}</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>✨ Текущие звёзды</h3>
+                        <p>${escapeHtml(club.current_stars)}</p>
+                    </div>
+                </div>
+
+                <footer>
+                    <p>🏒 Материал актуален на сезон КХЛ 2024/2025 🏒</p>
+                </footer>
+            `;
+
+            document.getElementById('main-page').classList.remove('active');
+            document.getElementById('club-page').classList.add('active');
+        }
+
+        function showMainPage() {
+            document.getElementById('club-page').classList.remove('active');
+            document.getElementById('main-page').classList.add('active');
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str.replace(/[&<>]/g, function(m) {
+                if (m === '&') return '&amp;';
+                if (m === '<') return '&lt;';
+                if (m === '>') return '&gt;';
+                return m;
+            });
+        }
+
+        // Заполнение главной страницы
+        function renderMainPage() {
+            const grid = document.getElementById('clubs-grid');
+            grid.innerHTML = '';
+            
+            for (const id in clubsData) {
+                const club = clubsData[id];
+                const card = document.createElement('div');
+                card.className = 'club-card';
+                card.onclick = () => showClub(id);
+                card.innerHTML = `
+                    <div class="club-header">
+                        <div class="club-logo">
+                            <div class="no-img">${club.name.substring(0, 2)}</div>
+                        </div>
+                        <div class="club-name">${escapeHtml(club.name)}</div>
+                        <div class="club-city">📍 ${escapeHtml(club.city)}</div>
+                    </div>
+                    <div class="club-preview">
+                        <div class="quick-info">
+                            <span>🏆 КХЛ</span>
+                            <span>⭐ Топ-клуб</span>
+                        </div>
+                        <div class="preview-text">${escapeHtml(club.short_desc)}</div>
+                        <div class="read-more">→ Подробнее о команде →</div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            }
+        }
+
+        // Запуск
+        renderMainPage();
+    </script>
+</body>
+</html>
